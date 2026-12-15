@@ -60,4 +60,8 @@
 	/* Softer corners for a fresher feel */
 	--radius-lg: 14px;
 	--radius-xl: 20px;
+
+	/* Type: stronger display headings, airier Japanese body text */
+	--font-weight-display: 700;
+	--leading-normal: 1.8;
 }
