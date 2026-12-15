@@ -92,6 +92,48 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 		</div>
 	</header>
 
+	<section class="band section" aria-labelledby="home-about">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="home-about" class="section-head__title">ゆうきについて</h2>
+			</div>
+			<p class="home-about__text">
+				兵庫県在住。運動未経験からランニングを始め、神戸マラソン2026で初フル完走（タイム4時間52分）。次の目標は、ふくい桜マラソン2027（2027年3月28日）でサブ4.5。このブログでは、YouTubeの動画とセットで、大会レポートやシューズ、練習の記録を残しています。
+			</p>
+			<div class="home-about__actions">
+				<a href="/pages/about" class="btn">プロフィールを見る</a>
+				<a href="https://www.youtube.com/@ゆうきRUN日常Vlog" class="btn btn--ghost">YouTubeを見る</a>
+				<a href="/pace-calculator" class="btn btn--ghost">完走ペース計算ツール</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="band section" aria-labelledby="home-categories">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="home-categories" class="section-head__title">カテゴリから探す</h2>
+			</div>
+			<div class="home-cats">
+				<a class="home-cat" href="/category/race-report">
+					<strong>大会レポート</strong>
+					<span>神戸マラソン、明石城公園マラソンなど、出た大会の記録</span>
+				</a>
+				<a class="home-cat" href="/category/shoes">
+					<strong>シューズ</strong>
+					<span>実際に履いて走ったシューズの話</span>
+				</a>
+				<a class="home-cat" href="/category/sub45">
+					<strong>サブ4.5への道</strong>
+					<span>初フル4時間52分から、4時間30分を切るまでの練習記録</span>
+				</a>
+				<a class="home-cat" href="/category/radio">
+					<strong>ラジオ</strong>
+					<span>stand.fmとSpotifyで配信中のラジオの話</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
 	{
 		posts.length === 0 ? (
 			<section class="band section">
@@ -190,5 +232,47 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			justify-self: start;
 			margin-block-end: 0;
 		}
+	}
+
+	.home-about__text {
+		max-width: 44rem;
+		color: var(--color-text-secondary);
+	}
+
+	.home-about__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-4);
+	}
+
+	.home-cats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: var(--spacing-4);
+	}
+
+	.home-cat {
+		display: grid;
+		gap: var(--spacing-1);
+		padding: var(--spacing-4);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.home-cat strong {
+		font-size: var(--font-size-lg);
+	}
+
+	.home-cat span {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.home-cat:hover {
+		border-color: var(--color-brand);
 	}
 </style>
