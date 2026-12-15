@@ -1,0 +1,176 @@
+---
+export const prerender = false;
+
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="完走ペース計算ツール">
+	<section class="band">
+		<div class="frame">
+			<p class="eyebrow">Tool</p>
+			<h1 class="intro__title">完走ペース計算ツール</h1>
+			<p class="intro__lead">
+				目標タイムを選ぶと、1kmあたりのペースと、5kmごとの通過タイムの目安が分かります。イーブンペース（全区間同じペース）での計算です。
+			</p>
+
+			<div class="pace-tool">
+				<div class="pace-row">
+					<label for="dist">距離</label>
+					<select id="dist">
+						<option value="42.195" selected>フルマラソン（42.195km）</option>
+						<option value="21.0975">ハーフマラソン（21.0975km）</option>
+						<option value="10">10km</option>
+					</select>
+				</div>
+				<div class="pace-row">
+					<span class="pace-label">プリセット（フルマラソン）</span>
+					<div class="pace-presets">
+						<button type="button" class="chip" data-h="4" data-m="0">サブ4（4時間）</button>
+						<button type="button" class="chip" data-h="4" data-m="30">サブ4.5（4時間30分）</button>
+						<button type="button" class="chip" data-h="5" data-m="0">5時間</button>
+						<button type="button" class="chip" data-h="6" data-m="0">6時間</button>
+						<button type="button" class="chip" data-h="7" data-m="0">7時間（制限時間）</button>
+					</div>
+				</div>
+				<div class="pace-row">
+					<label for="hh">目標タイム</label>
+					<span class="pace-inputs">
+						<input id="hh" type="number" min="0" max="9" value="4" /> 時間
+						<input id="mm" type="number" min="0" max="59" value="30" /> 分
+					</span>
+				</div>
+				<div class="pace-result" aria-live="polite">
+					<p class="pace-main">1kmあたりのペース：<strong id="pace">—</strong></p>
+					<table class="pace-table">
+						<thead>
+							<tr><th>距離</th><th>通過タイムの目安</th></tr>
+						</thead>
+						<tbody id="splits"></tbody>
+					</table>
+				</div>
+				<p class="pace-note">
+					※ スタート直後の混雑で数分ロスが出ることがあるので、序盤は少し余裕を持つのがおすすめです。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<style>
+		.pace-tool {
+			max-width: 680px;
+			margin-top: 1.5rem;
+			display: grid;
+			gap: 1.25rem;
+			}
+		.pace-row {
+			display: grid;
+			gap: 0.5rem;
+			}
+		.pace-row label,
+		.pace-label {
+			font-weight: 600;
+			}
+		.pace-row select,
+		.pace-row input {
+			font: inherit;
+			padding: 0.5rem 0.75rem;
+			border: 1px solid var(--color-border-strong);
+			border-radius: var(--radius);
+			background: var(--color-surface);
+			color: var(--color-text);
+			}
+		.pace-row input {
+			width: 5.5rem;
+			}
+		.pace-presets {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			}
+		.pace-presets .chip {
+			cursor: pointer;
+			}
+		.pace-inputs {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			}
+		.pace-main {
+			font-size: var(--font-size-lg);
+			}
+		.pace-main strong {
+			color: var(--color-brand-hover);
+			}
+		.pace-table {
+			width: 100%;
+			border-collapse: collapse;
+			}
+		.pace-table th,
+		.pace-table td {
+			padding: 0.5rem 0.75rem;
+			border-bottom: 1px solid var(--color-border);
+			text-align: left;
+			}
+		.pace-note {
+			color: var(--color-text-secondary);
+			font-size: var(--font-size-sm);
+			}
+	</style>
+
+	<script is:inline>
+		(function () {
+			var distEl = document.getElementById("dist");
+			var hhEl = document.getElementById("hh");
+			var mmEl = document.getElementById("mm");
+			var paceEl = document.getElementById("pace");
+			var splitsEl = document.getElementById("splits");
+
+			function pad(n) {
+				return (n < 10 ? "0" : "") + n;
+			}
+			function fmtClock(sec) {
+				sec = Math.round(sec);
+				var h = Math.floor(sec / 3600);
+				var m = Math.floor((sec % 3600) / 60);
+				var s = sec % 60;
+				return h + ":" + pad(m) + ":" + pad(s);
+			}
+			function fmtPace(sec) {
+				sec = Math.round(sec);
+				var m = Math.floor(sec / 60);
+				var s = sec % 60;
+				return m + ":" + pad(s) + " /km";
+			}
+			function calc() {
+				var dist = parseFloat(distEl.value);
+				var total = (parseInt(hhEl.value, 10) || 0) * 3600 + (parseInt(mmEl.value, 10) || 0) * 60;
+				if (!dist || total <= 0) {
+					paceEl.textContent = "—";
+					splitsEl.innerHTML = "";
+					return;
+				}
+				var pace = total / dist;
+				paceEl.textContent = fmtPace(pace);
+				var rows = "";
+				for (var km = 5; km < dist; km += 5) {
+					rows += "<tr><td>" + km + "km</td><td>" + fmtClock(pace * km) + "</td></tr>";
+				}
+				rows += "<tr><td>" + dist + "km（ゴール）</td><td>" + fmtClock(total) + "</td></tr>";
+				splitsEl.innerHTML = rows;
+			}
+			[distEl, hhEl, mmEl].forEach(function (el) {
+				el.addEventListener("input", calc);
+				el.addEventListener("change", calc);
+			});
+			document.querySelectorAll(".pace-presets .chip").forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					distEl.value = "42.195";
+					hhEl.value = btn.getAttribute("data-h");
+					mmEl.value = btn.getAttribute("data-m");
+					calc();
+				});
+			});
+			calc();
+		})();
+	</script>
+</Base>
