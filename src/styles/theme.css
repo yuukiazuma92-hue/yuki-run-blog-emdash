@@ -18,17 +18,46 @@
   Swap the loaded font there; use overrides here for system fonts or a
   separate heading face.
 
-  Example:
-
-  :root {
-    --color-brand: light-dark(#0f766e, #2dd4bf);
-    --color-brand-hover: light-dark(#115e59, #5eead4);
-    --color-on-brand: light-dark(#ffffff, #0a0a0a);
-    --font-heading: "Iowan Old Style", Georgia, serif;
-    --radius-lg: 18px;
-    --radius-xl: 24px;
-  }
+  === ゆうきブログ用テーマ（下準備・2026-12-15） ===
+  白背景＋水色（#0ea5e9系）の明るい爽やかな配色。
+  ダークモードでも暗くならないよう、color-scheme を light に固定し、
+  全カラートークンを light-dark() ではなく単色で上書きする
+  （単色指定はライト／ダーク両モードに同じ値が適用される）。
 */
 
 :root {
+	color-scheme: light;
+
+	/* Canvas / surfaces: white and near-white sky tints */
+	--color-bg: #ffffff;
+	--color-surface: #ffffff;
+	--color-fill: #eaf6fd;
+	--color-fill-strong: #d6eefb;
+	--color-bg-subtle: var(--color-fill);
+
+	/* Text: deep slate-blue, readable on white */
+	--color-text: #173042;
+	--color-text-secondary: #47657c;
+	--color-muted: #6b8aa0;
+
+	/* Borders / hairlines: pale sky */
+	--color-border: #d6ecf7;
+	--color-border-subtle: #e8f4fb;
+	--color-border-strong: #b7dff3;
+	--color-ring: rgb(14 165 233 / 0.14);
+	--color-media-outline: rgb(14 165 233 / 0.18);
+
+	/* Shadows: faint blue instead of black */
+	--color-shadow: rgb(2 132 199 / 0.08);
+	--color-shadow-strong: rgb(2 132 199 / 0.16);
+
+	/* Brand: sky blue (#0ea5e9 family) */
+	--color-brand: #0ea5e9;
+	--color-brand-hover: #0284c7;
+	--color-on-brand: #ffffff;
+	--color-brand-ring: color-mix(in srgb, var(--color-brand) 18%, transparent);
+
+	/* Softer corners for a fresher feel */
+	--radius-lg: 14px;
+	--radius-xl: 20px;
 }
