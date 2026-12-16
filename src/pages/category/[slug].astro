@@ -61,7 +61,7 @@ const filteredPosts = posts.map((post) => ({
 				</p>
 			</div>
 			<a href="/posts" class="arrow-link">
-				All posts
+				記事一覧
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -105,14 +105,14 @@ const filteredPosts = posts.map((post) => ({
 						<p class="empty-state__text">
 							{cursor
 								? "This page is past the last post."
-								: `No posts have been filed under ${term.label} so far.`}
+								: `${term.label}の記事はまだありません。`}
 						</p>
 						<div class="empty-state__actions">
 							<a
 								href={cursor ? `/category/${term.slug}` : "/posts"}
 								class="btn btn--ghost"
 							>
-								{cursor ? "Back to the first page" : "Browse all posts"}
+								{cursor ? "最初のページに戻る" : "すべての記事を見る"}
 							</a>
 						</div>
 					</div>
