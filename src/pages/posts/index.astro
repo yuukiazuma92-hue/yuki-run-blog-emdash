@@ -34,7 +34,7 @@ const postsWithTags = posts.map((post) => ({
 }));
 ---
 
-<Base title="記事一覧" description="Browse all blog posts">
+<Base title="記事一覧" description="ブログ記事をすべて見る">
 	<header class="band intro">
 		<div class="frame">
 			<p class="eyebrow">ブログ</p>
@@ -49,17 +49,17 @@ const postsWithTags = posts.map((post) => ({
 				posts.length === 0 ? (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "No posts yet"}
+							{cursor ? "これ以上記事はありません" : "まだ記事がありません"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "You have reached the end of the archive."
+								? "アーカイブの最後まで来ました。"
 								: "記事が公開されるとここに表示されます"}
 						</p>
 						{cursor && (
 							<div class="empty-state__actions">
 								<a href="/posts" class="btn btn--ghost">
-									First page
+									最初のページへ
 								</a>
 							</div>
 						)}
