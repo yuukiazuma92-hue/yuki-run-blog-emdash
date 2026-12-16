@@ -100,11 +100,11 @@ const filteredPosts = posts.map((post) => ({
 				) : (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "Nothing here yet"}
+							{cursor ? "これ以上記事はありません" : "まだ何もありません"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "This page is past the last post."
+								? "アーカイブの最後を過ぎています。"
 								: `${term.label}の記事はまだありません。`}
 						</p>
 						<div class="empty-state__actions">
