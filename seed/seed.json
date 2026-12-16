@@ -160,22 +160,22 @@
 				{
 					"type": "component",
 					"componentId": "core:search",
-					"title": "Search"
+					"title": "検索"
 				},
 				{
 					"type": "component",
 					"componentId": "core:categories",
-					"title": "Categories"
+					"title": "カテゴリ"
 				},
 				{
 					"type": "component",
 					"componentId": "core:tags",
-					"title": "Tags"
+					"title": "タグ"
 				},
 				{
 					"type": "component",
 					"componentId": "core:recent-posts",
-					"title": "Recent Posts",
+					"title": "最近の記事",
 					"props": {
 						"count": 5,
 						"showDate": true
@@ -184,7 +184,7 @@
 				{
 					"type": "component",
 					"componentId": "core:archives",
-					"title": "Archives",
+					"title": "アーカイブ",
 					"props": {
 						"type": "monthly",
 						"limit": 6
